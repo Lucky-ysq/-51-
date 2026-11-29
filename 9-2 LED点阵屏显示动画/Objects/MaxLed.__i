@@ -1,0 +1,1 @@
+"MaxLed.c" OPTIMIZE (8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\MaxLed.lst) TABS (2) OBJECT(.\Objects\MaxLed.obj)

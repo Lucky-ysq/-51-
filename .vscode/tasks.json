@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "keilProject",
+      "type": "pickString",
+      "description": "选择要编译的 51 单片机课程工程",
+      "options": [
+        "2-1 点亮一个led灯",
+        "2-2 led闪烁",
+        "2-3 led流水灯",
+        "2-4 LED流水灯PLUS",
+        "3-1 独立按键控制LED亮灭",
+        "3-2 独立按键控制LED状态",
+        "3-3 独立按键控制LED显示二进制",
+        "3-4 独立按键控制LED移位",
+        "4-1 静态数码管显示",
+        "4-2 动态数码管显示",
+        "5-1 模块化编程",
+        "5-2 LCD1602调试工具",
+        "6-1 矩阵键盘",
+        "6-2 矩阵键盘密码锁",
+        "7-1 按键控制流水灯",
+        "7-2 计时器定时器",
+        "8-1 串口向电脑发送数据",
+        "8-2 串口互相通信",
+        "9-1 LED点阵屏显示图形"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Keil: 编译所选工程并更新烧录 HEX",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/.vscode/build-keil.ps1",
+        "-ProjectDir",
+        "${input:keilProject}"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "STC-ISP: 打开烧录软件",
+      "type": "process",
+      "command": "C:/Users/25046/Desktop/stc-isp.exe",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
