@@ -1,0 +1,8 @@
+".\Objects\main.obj",
+".\Objects\ButtonNum.obj",
+".\Objects\Delay.obj",
+".\Objects\Desktop.obj",
+".\Objects\Timer.obj",
+".\Objects\Key.obj" 
+TO ".\Objects\Project" 
+PRINT(".\Listings\Project.m51") RAMSIZE(256) 
